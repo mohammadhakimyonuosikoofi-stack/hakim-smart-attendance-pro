@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10243a">
+<meta name="app-version" content="1.0.0">
+<title>HAKIM SMART ATTENDANCE PRO</title>
+<style>
+:root{--bg:#f3f6fa;--surface:#fff;--surface2:#f7f9fc;--ink:#172638;--muted:#66778a;--line:#dce4ed;--brand:#145a82;--brand2:#0d4264;--good:#13845b;--bad:#c13d4b;--warn:#b7791f;--shadow:0 8px 28px rgba(20,42,65,.08);--radius:15px}
+[data-theme=dark]{--bg:#101923;--surface:#172431;--surface2:#1e2d3b;--ink:#e8f0f7;--muted:#a4b4c4;--line:#314354;--brand:#3a9ac8;--brand2:#237aa7;--good:#48bd8b;--bad:#ed7580;--warn:#e4b45c;--shadow:0 8px 28px rgba(0,0,0,.22)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:9px 13px;background:var(--brand);color:white;font-weight:650}button:hover{filter:brightness(1.06)}button.secondary{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}button.danger{background:var(--bad)}button.good{background:var(--good)}button.small{padding:5px 8px;font-size:12px}input,select,textarea{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:9px;width:100%;min-width:0}input:focus,select:focus,textarea:focus{outline:2px solid color-mix(in srgb,var(--brand) 35%,transparent);border-color:var(--brand)}label{display:grid;gap:5px;color:var(--muted);font-size:12px;font-weight:650}.app{max-width:1600px;margin:auto;padding:14px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:13px 16px;box-shadow:var(--shadow)}.brand{display:flex;align-items:center;gap:11px}.logo{width:43px;height:43px;border-radius:13px;background:linear-gradient(135deg,var(--brand),#20a0a0);display:grid;place-items:center;color:white;font-size:21px;font-weight:900}.brand h1{font-size:17px;margin:0;letter-spacing:.2px}.brand p{margin:2px 0 0;color:var(--muted);font-size:11px}.top-actions,.toolbar,.actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.nav{display:flex;gap:7px;overflow:auto;padding:12px 1px}.nav button{white-space:nowrap}.nav button.active{background:var(--brand2);box-shadow:0 3px 10px #145a8230}.panel{display:none}.panel.active{display:block}.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:15px;box-shadow:var(--shadow);min-width:0}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.stat{padding:15px}.stat .k{font-size:12px;color:var(--muted)}.stat .v{font-size:27px;font-weight:800;margin-top:4px}.stat .hint{font-size:11px;color:var(--muted)}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 12px}.section-head h2{font-size:18px;margin:0}.muted{color:var(--muted)}.formgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.formgrid .wide{grid-column:span 2}.formgrid .full{grid-column:1/-1}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px;max-width:100%;background:var(--surface)}table{border-collapse:separate;border-spacing:0;min-width:100%;font-size:12px}th,td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:5px 6px;text-align:center;white-space:nowrap}th{background:var(--surface2);position:sticky;top:0;z-index:2;color:var(--muted);font-weight:750}tr:last-child td{border-bottom:0}td:last-child,th:last-child{border-right:0}.att-table .namecol{position:sticky;left:0;z-index:3;background:var(--surface);text-align:left;min-width:150px}.att-table th.namecol{z-index:4;background:var(--surface2)}.att-table .fathercol{min-width:105px}.att-cell{width:29px;height:29px;padding:0;border-radius:7px;background:var(--surface2);color:var(--muted);border:1px solid var(--line);font-size:15px}.att-cell.P{background:#d9f5e9;color:#08744d;border-color:#9bd9bd}.att-cell.A{background:#ffe1e4;color:#a92738;border-color:#f1aeb7}.att-cell.L{background:#fff0d1;color:#925b00;border-color:#eacb82}.att-cell.E{background:#dcecff;color:#225b9a;border-color:#a8c9f1}[data-theme=dark] .att-cell.P{background:#164a38;color:#80e0b5}[data-theme=dark] .att-cell.A{background:#552b34;color:#ff9aa4}[data-theme=dark] .att-cell.L{background:#574322;color:#f2ca79}[data-theme=dark] .att-cell.E{background:#233f5c;color:#9bcaff}.student-photo{width:34px;height:34px;border-radius:50%;object-fit:cover;background:var(--surface2);vertical-align:middle}.monthbar{display:flex;align-items:end;gap:9px;flex-wrap:wrap;margin-bottom:12px}.monthbar label{min-width:115px}.monthbar .search{flex:1;min-width:180px}.badge{display:inline-block;padding:3px 7px;border-radius:20px;background:var(--surface2);border:1px solid var(--line);font-size:11px}.timer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.clock{font-variant-numeric:tabular-nums;font-size:clamp(32px,6vw,54px);font-weight:850;letter-spacing:1px}.timer-ring{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--brand) var(--progress,0%),var(--surface2) 0);position:relative}.timer-ring:before{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--surface)}.timer-ring span{position:relative;font-weight:800}.photo-preview{width:65px;height:65px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}.empty{padding:25px;text-align:center;color:var(--muted)}.footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#172638;color:white;padding:11px 17px;border-radius:12px;box-shadow:var(--shadow);z-index:20;display:none;max-width:90vw}.modal{position:fixed;inset:0;background:#06111db8;z-index:30;display:none;align-items:center;justify-content:center;padding:14px}.modal.open{display:flex}.modalbox{width:min(650px,100%);max-height:92vh;overflow:auto;background:var(--surface);border-radius:16px;padding:17px;border:1px solid var(--line)}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.modalhead h3{margin:0}.hidden{display:none!important}.reportline{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:8px 0}.progress{height:8px;border-radius:8px;background:var(--surface2);overflow:hidden}.progress i{display:block;height:100%;background:var(--good)}.rotated{max-width:none!important;width:100vh!important;height:100vw!important;position:fixed;top:0;left:0;transform-origin:top left;transform:rotate(90deg) translateY(-100%);overflow:auto;z-index:50;background:var(--bg)}.note{font-size:12px;color:var(--muted);margin-top:8px}.dangertext{color:var(--bad)}.pillrow{display:flex;gap:6px;flex-wrap:wrap}.pillrow span{padding:4px 8px;border-radius:8px;background:var(--surface2);font-size:11px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.topbar{align-items:flex-start}.top-actions{justify-content:flex-end}}
+@media(max-width:560px){.app{padding:7px}.topbar{padding:10px}.brand h1{font-size:14px}.brand p{font-size:10px}.top-actions button{padding:7px 9px;font-size:11px}.grid{gap:7px}.stat{padding:11px}.stat .v{font-size:22px}.formgrid{grid-template-columns:1fr 1fr}.formgrid .wide{grid-column:span 2}.card{padding:11px}.section-head h2{font-size:16px}.nav{padding:8px 0}.nav button{padding:8px 10px;font-size:12px}.att-table .namecol{min-width:125px}.att-cell{width:27px;height:27px}}
+@media print{body{background:white;color:#111}.app{max-width:none;padding:0}.topbar,.nav,.no-print,.footer{display:none!important}.panel{display:none!important}#attendance.panel{display:block!important}.card{box-shadow:none;border:0;padding:0}.tablewrap{overflow:visible;border:0}.att-table{font-size:8px}.att-table th,.att-table td{padding:2px}.att-cell{width:16px;height:16px;border:0;background:white!important;color:#111!important}.att-table .namecol{position:static}.att-table th{position:static;background:#eee;color:#111}.att-table tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+<header class="topbar">
+ <div class="brand"><div class="logo">H</div><div><h1>HAKIM SMART ATTENDANCE PRO</h1><p id="schoolSub">Student Attendance Management System</p></div></div>
+ <div class="top-actions">
+  <button class="secondary" id="langBtn">دری</button><button class="secondary" id="themeBtn" title="Theme">◐</button><button class="secondary" id="rotateBtn" title="Rotate layout">↻</button><button class="secondary" id="fullBtn" title="Fullscreen">⛶</button>
+ </div>
+</header>
+<nav class="nav no-print">
+ <button class="active" data-tab="dashboard" data-en="Dashboard" data-fa="داشبورد">Dashboard</button>
+ <button data-tab="attendance" data-en="Attendance" data-fa="حاضری">Attendance</button>
+ <button data-tab="students" data-en="Students" data-fa="شاگردان">Students</button>
+ <button data-tab="timer" data-en="Lesson timer" data-fa="تایمر درس">Lesson timer</button>
+ <button data-tab="reports" data-en="Reports" data-fa="گزارش‌ها">Reports</button>
+ <button data-tab="settings" data-en="Settings & backup" data-fa="تنظیمات و پشتیبان">Settings & backup</button>
+</nav>
+<main>
+<section class="panel active" id="dashboard">
+ <div class="section-head"><h2 data-en="Overview" data-fa="نمای کلی">Overview</h2><span class="badge" id="todayLabel"></span></div>
+ <div class="grid" id="stats"></div>
+ <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:12px">
+  <div class="card"><div class="section-head"><h2 data-en="Lesson timer" data-fa="تایمر درس">Lesson timer</h2><button class="secondary small" data-goto="timer" data-en="Open" data-fa="باز کردن">Open</button></div><div class="clock" id="dashClock">00:00</div><div class="muted" id="dashTimerState">Ready</div></div>
+  <div class="card"><div class="section-head"><h2 data-en="Current register" data-fa="حاضری فعلی">Current register</h2><button class="secondary small" data-goto="attendance" data-en="View" data-fa="مشاهده">View</button></div><div id="dashMonth" class="clock" style="font-size:25px"></div><div class="muted" id="dashYear"></div></div>
+ </div>
+ <div class="card" style="margin-top:12px"><div class="section-head"><h2 data-en="Quick guide" data-fa="راهنمای سریع">Quick guide</h2></div><p class="muted" data-en="Add your students, choose a month and year, then tap each day cell to cycle through present, absent and blank. Use the status menu for late or excused." data-fa="شاگردان را ثبت کنید، ماه و سال را انتخاب نمایید و روی خانه هر روز کلیک کنید تا بین حاضر، غیرحاضر و خالی تغییر کند. برای تأخیر یا رخصتی از فهرست وضعیت استفاده کنید.">Add your students, choose a month and year, then tap each day cell to cycle through present, absent and blank. Use the status menu for late or excused.</p></div>
+</section>
+<section class="panel" id="attendance">
+ <div class="section-head"><h2 data-en="Monthly attendance register" data-fa="جدول حاضری ماهوار">Monthly attendance register</h2><div class="actions no-print"><button class="secondary" id="printBtn">Print</button><button class="secondary" id="csvBtn">Export CSV</button></div></div>
+ <div class="card">
+  <div class="monthbar no-print">
+   <label><span data-en="Month" data-fa="ماه">Month</span><select id="monthSelect"></select></label>
+   <label><span data-en="Year" data-fa="سال">Year</span><input type="number" id="yearInput" min="1300" max="2200" value="2026"></label>
+   <label class="search"><span data-en="Search student" data-fa="جستجوی شاگرد">Search student</span><input id="attSearch" placeholder="Name or number"></label>
+   <label><span data-en="Sort" data-fa="ترتیب">Sort</span><select id="attSort"><option value="number">Number</option><option value="name">Name A-Z</option></select></label>
+  </div>
+  <div class="pillrow no-print" style="margin-bottom:9px"><span>✓ Present</span><span>✗ Absent</span><span>L Late</span><span>E Excused</span><span>· Empty</span></div>
+  <div class="tablewrap" id="attendanceWrap"><table class="att-table" id="attendanceTable"></table></div>
+  <div class="note" id="attCount"></div>
+ </div>
+</section>
+<section class="panel" id="students">
+ <div class="section-head"><h2 data-en="Student directory" data-fa="فهرست شاگردان">Student directory</h2><button id="addStudentBtn">＋ Add student</button></div>
+ <div class="card">
+  <div class="monthbar"><label class="search"><span data-en="Search" data-fa="جستجو">Search</span><input id="studentSearch" placeholder="Name, father or number"></label><label><span data-en="Sort" data-fa="ترتیب">Sort</span><select id="studentSort"><option value="number">Number</option><option value="name">Name A-Z</option></select></label><span class="badge" id="studentCount"></span></div>
+  <div class="tablewrap"><table><thead><tr><th>#</th><th>Photo</th><th data-en="Full name" data-fa="نام شاگرد">Full name</th><th data-en="Father's name" data-fa="نام پدر">Father's name</th><th>Class</th><th>Section</th><th data-en="Actions" data-fa="عملیات">Actions</th></tr></thead><tbody id="studentRows"></tbody></table></div>
+ </div>
+</section>
+<section class="panel" id="timer">
+ <div class="section-head"><h2 data-en="Lesson timer & bell" data-fa="تایمر درس و زنگ">Lesson timer & bell</h2></div>
+ <div class="card">
+  <div class="timer"><div><div class="muted" data-en="Time remaining" data-fa="وقت باقی‌مانده">Time remaining</div><div class="clock" id="mainClock">00:00</div><div id="timerStatus" class="muted">Ready to start</div><div class="note" id="elapsedLabel">Elapsed: 00:00</div></div><div class="timer-ring" id="timerRing"><span id="timerPercent">0%</span></div></div>
+  <div class="formgrid" style="margin-top:16px"><label><span data-en="Lesson duration (minutes)" data-fa="مدت درس (دقیقه)">Lesson duration (minutes)</span><input type="number" id="durationInput" min="1" max="600" value="45"></label><label><span data-en="Lesson start time" data-fa="وقت شروع درس">Lesson start time</span><input type="time" id="startTimeInput"></label></div>
+  <div class="actions" style="margin-top:13px"><button class="good" id="startTimer">Start lesson</button><button class="secondary" id="pauseTimer">Pause</button><button class="secondary" id="resumeTimer">Resume</button><button class="danger" id="resetTimer">Reset</button><button class="secondary" id="stopBell">Stop bell</button></div>
+  <p class="note" data-en="Keep this page open while the lesson runs. Browser audio may require one tap on Start before the bell can play." data-fa="هنگام جریان درس این صفحه را باز نگه دارید. برای پخش زنگ، مرورگر ممکن است نخست به کلیک روی شروع نیاز داشته باشد.">Keep this page open while the lesson runs. Browser audio may require one tap on Start before the bell can play.</p>
+ </div>
+</section>
+<section class="panel" id="reports">
+ <div class="section-head"><h2 data-en="Attendance reports" data-fa="گزارش حاضری">Attendance reports</h2><button class="secondary" id="reportCsv">Export annual CSV</button></div>
+ <div class="card"><div class="monthbar"><label><span data-en="Year" data-fa="سال">Year</span><input type="number" id="reportYear" value="2026"></label><label><span data-en="Student" data-fa="شاگرد">Student</span><select id="reportStudent"><option value="">All students</option></select></label></div><div id="reportContent"></div></div>
+</section>
+<section class="panel" id="settings">
+ <div class="section-head"><h2 data-en="School settings & data protection" data-fa="تنظیمات مکتب و حفاظت معلومات">School settings & data protection</h2></div>
+ <div class="card">
+  <div class="formgrid" id="settingsForm">
+   <label class="wide"><span>School name / نام مکتب</span><input id="schoolName"></label>
+   <label><span>Province / ولایت</span><input id="province"></label><label><span>District / ولسوالی</span><input id="district"></label>
+   <label><span>Academic year / سال تعلیمی</span><input id="academicYear" placeholder="1405"></label>
+   <label><span>Teacher name / نام استاد</span><input id="teacherName"></label>
+   <label><span>Subject / مضمون</span><input id="subject"></label><label><span>Class / صنف</span><input id="className"></label><label><span>Section / شعبه</span><input id="sectionName"></label>
+   <label><span>School logo / لوگوی مکتب</span><input type="file" id="schoolLogo" accept="image/*"></label>
+   <label><span>Teacher photo / عکس استاد</span><input type="file" id="teacherPhoto" accept="image/*"></label>
+  </div>
+  <div class="actions" style="margin-top:12px"><button id="saveSettings">Save settings</button><span id="settingsSaved" class="muted"></span></div>
+ </div>
+ <div class="card" style="margin-top:12px"><h3 data-en="Backup and restore" data-fa="پشتیبان‌گیری و بازیابی">Backup and restore</h3><p class="muted" data-en="Export a JSON backup regularly. Restore replaces the current database, so create a backup first." data-fa="به‌گونه منظم نسخه پشتیبان JSON بگیرید. بازیابی، معلومات فعلی را جایگزین می‌کند؛ پیش از آن پشتیبان بگیرید.">Export a JSON backup regularly. Restore replaces the current database, so create a backup first.</p><div class="actions"><button id="backupBtn">Download JSON backup</button><label style="max-width:250px"><span>Restore JSON backup</span><input type="file" id="restoreFile" accept=".json,application/json"></label><button class="secondary" id="exportStudents">Export students CSV</button></div><p class="note">Data is stored in this browser on this device. A backup file is required to move data to another device or recover after browser data is cleared.</p></div>
+ <div class="card" style="margin-top:12px" id="updateCard">
+  <h3>Internet updates / به‌روزرسانی اینترنتی</h3>
+  <p class="muted">Installed version: <b id="appVersionLabel">1.0.0</b></p>
+  <p id="updateStatus" class="note" role="status" aria-live="polite">Update status has not been checked yet.</p>
+  <div class="actions"><button type="button" id="checkUpdateBtn">Check for updates</button><button type="button" class="good hidden" id="applyUpdateBtn">Back up and reload latest version</button></div>
+  <p class="note">Updates are checked from the same website that hosts this app. Publish a new index.html and update version.json to release a version. Offline use remains available; checking requires internet.</p>
+ </div>
+ <div class="card" style="margin-top:12px"><h3>About</h3><p><b>HAKIM SMART ATTENDANCE PRO</b></p><p class="muted">Developer: Mohammad Hakim Younosi | محمد حاکم یونسی</p><p class="note">Single-file offline-capable application. IndexedDB storage is local to this browser profile.</p></div>
+</section>
+</main>
+<div class="footer">HAKIM SMART ATTENDANCE PRO · Mohammad Hakim Younosi · Local-first attendance management</div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal" id="studentModal"><div class="modalbox"><div class="modalhead"><h3 id="modalTitle">Add student</h3><button class="secondary small" id="closeModal">✕</button></div>
+<form id="studentForm"><input type="hidden" id="editId"><div class="formgrid">
+<label><span>Student number *</span><input id="sNumber" required maxlength="30"></label>
+<label><span>Full name *</span><input id="sName" required maxlength="100"></label>
+<label><span>Father's name</span><input id="sFather" maxlength="100"></label>
+<label><span>Class</span><input id="sClass" maxlength="40"></label>
+<label><span>Section</span><input id="sSection" maxlength="40"></label>
+<label><span>Academic year</span><input id="sYear" maxlength="20"></label>
+<label><span>Registration date</span><input id="sDate" type="date"></label>
+<label><span>Student photo</span><input id="sPhoto" type="file" accept="image/*"></label>
+<label class="full"><span>Additional information / notes</span><textarea id="sNotes" rows="2" maxlength="500"></textarea></label>
+</div><div class="actions" style="margin-top:13px"><button type="submit">Save student</button><button type="button" class="secondary" id="cancelStudent">Cancel</button></div></form></div></div>
+<script>
+(()=>{'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const MONTHS_EN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const MONTHS_FA=['حمل','ثور','جوزا','سرطان','اسد','سنبله','میزان','عقرب','قوس','جدی','دلو','حوت'];
+const DB_NAME='HakimSmartAttendanceDB', DB_VERSION=1;
+let db, students=[], settings={}, lang='en', theme='light', rotated=false;
+let timer={duration:45*60,remaining:45*60,running:false,paused:false,endsAt:null,elapsedBefore:0}, bellInterval=null, bellCtx=null;
+const nowDate=()=>new Date();
+const keyMonth=()=>`${$('#yearInput').value}-${String(Number($('#monthSelect').value)+1).padStart(2,'0')}`;
+const pad=n=>String(n).padStart(2,'0');
+
+// Safe same-origin update checker. It reads release metadata only; it never executes remote code.
+const APP_VERSION='1.0.0';
+const UPDATE_MANIFEST_URL=new URL('./version.json',document.baseURI).href;
+const UPDATE_CHECK_KEY='hakim-attendance-last-update-check-v1';
+const UPDATE_CHECK_INTERVAL=24*60*60*1000;
+let pendingUpdate=null;
+function compareVersions(a,b){
+ const parse=v=>String(v).split('.').map(x=>Number(x));
+ const x=parse(a),y=parse(b);
+ for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d>0?1:-1;}return 0;
+}
+function updateStatus(message){const el=$('#updateStatus');if(el)el.textContent=message;}
+async function checkForUpdates(force=false){
+ const status=$('#updateStatus'),apply=$('#applyUpdateBtn');
+ if(!status)return;
+ if(location.protocol==='file:'){updateStatus('This copy is opened as a local file. Browser security prevents it from checking the internet manifest. Publish it on GitHub Pages (HTTPS) to enable automatic update checks.');return;}
+ const last=Number(localStorage.getItem(UPDATE_CHECK_KEY)||0);
+ if(!force&&Date.now()-last<UPDATE_CHECK_INTERVAL){updateStatus('Checked within the last 24 hours. Select “Check for updates” to check again now.');return;}
+ updateStatus('Checking for a new version…');if(apply)apply.classList.add('hidden');
+ try{
+  const response=await fetch(UPDATE_MANIFEST_URL,{cache:'no-store',headers:{'Accept':'application/json'}});
+  if(!response.ok)throw new Error('Update manifest returned HTTP '+response.status);
+  const manifest=await response.json();
+  if(!manifest||manifest.app!=='HAKIM SMART ATTENDANCE PRO'||!/^\d+\.\d+\.\d+$/.test(String(manifest.version||'')))throw new Error('The update manifest is invalid.');
+  localStorage.setItem(UPDATE_CHECK_KEY,String(Date.now()));
+  if(compareVersions(manifest.version,APP_VERSION)>0){
+   pendingUpdate=manifest;
+   const notes=Array.isArray(manifest.notes)?manifest.notes.join(' • '):String(manifest.notes||'New improvements are available.');
+   updateStatus('New version '+manifest.version+' is available. Released: '+(manifest.releaseDate||'date not supplied')+'. Changes: '+notes);
+   if(apply)apply.classList.remove('hidden');
+  }else{pendingUpdate=null;updateStatus('You are using the latest published version ('+APP_VERSION+'). Last checked: '+new Date().toLocaleString());}
+ }catch(error){updateStatus('Could not check for updates: '+error.message+'. The installed app remains available.');}
+}
+async function applyAvailableUpdate(){
+ if(!pendingUpdate)return;
+ if(location.protocol==='file:'){
+  const target=pendingUpdate.downloadUrl||'./index.html';
+  window.open(new URL(target,document.baseURI).href,'_blank','noopener');
+  updateStatus('The update file was opened for download. Replace the local index.html manually in Acode after saving a backup.');
+  return;
+ }
+ if(!confirm('A backup of the current attendance database will be downloaded before reloading the updated website. Continue?'))return;
+ try{await backup();updateStatus('Backup requested. Reloading the hosted application…');setTimeout(()=>{const url=new URL(location.href);url.searchParams.set('app-refresh',String(Date.now()));location.replace(url.href);},1800);}
+ catch(error){updateStatus('Update cancelled because backup failed: '+error.message);}
+}
+function toast(msg){const t=$('#toast');t.textContent=msg;t.style.display='block';clearTimeout(toast._t);toast._t=setTimeout(()=>t.style.display='none',2600)}
+function openDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB_NAME,DB_VERSION);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('students'))d.createObjectStore('students',{keyPath:'id'});if(!d.objectStoreNames.contains('attendance'))d.createObjectStore('attendance',{keyPath:'key'});if(!d.objectStoreNames.contains('settings'))d.createObjectStore('settings',{keyPath:'id'});};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+function req(store,mode,fn){return new Promise((resolve,reject)=>{const tx=db.transaction(store,mode),s=tx.objectStore(store);let result;try{result=fn(s)}catch(e){reject(e);return}tx.oncomplete=()=>resolve(result?.result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error)})}
+const getAll=store=>new Promise((resolve,reject)=>{const r=db.transaction(store).objectStore(store).getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});
+const getOne=(store,key)=>new Promise((resolve,reject)=>{const r=db.transaction(store).objectStore(store).get(key);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});
+const put=(store,obj)=>req(store,'readwrite',s=>s.put(obj));
+const del=(store,key)=>req(store,'readwrite',s=>s.delete(key));
+const clearStore=store=>req(store,'readwrite',s=>s.clear());
+function makeId(){return crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)}
+function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function imgURL(blob){return blob?URL.createObjectURL(blob):''}
+function fileBlob(file){return new Promise((resolve,reject)=>{if(!file){resolve(null);return}if(!file.type.startsWith('image/')){reject(new Error('Please select an image file.'));return}if(file.size>5*1024*1024){reject(new Error('Image must be 5 MB or smaller.'));return}resolve(file)})}
+function monthName(i){return lang==='fa'?MONTHS_FA[i]:MONTHS_EN[i]}
+function setLanguage(){document.documentElement.lang=lang==='fa'?'fa':'en';document.documentElement.dir=lang==='fa'?'rtl':'ltr';$('#langBtn').textContent=lang==='fa'?'English':'دری';$$('[data-en]').forEach(el=>el.textContent=lang==='fa'?el.dataset.fa:el.dataset.en);fillMonths();renderAttendance();renderDashboard();renderStudents();renderReports()}
+function fillMonths(){const sel=$('#monthSelect'),old=sel.value;sel.innerHTML=MONTHS_EN.map((m,i)=>`<option value="${i}">${monthName(i)}</option>`).join('');sel.value=old!==''?old:String(nowDate().getMonth())}
+function showTab(id){$$('.panel').forEach(p=>p.classList.toggle('active',p.id===id));$$('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));if(id==='attendance')renderAttendance();if(id==='reports')renderReports();if(id==='dashboard')renderDashboard()}
+function attendanceKey(studentId,month,day){return `${month}|${studentId}|${day}`}
+async function getMonthRecords(month){const all=await getAll('attendance');return all.filter(x=>x.month===month)}
+function sortStudents(list,sort){return [...list].sort((a,b)=>sort==='name'?a.name.localeCompare(b.name):String(a.number).localeCompare(String(b.number),undefined,{numeric:true}))}
+function renderAttendance(){if(!db)return;const month=keyMonth(),year=Number($('#yearInput').value),m=Number($('#monthSelect').value),days=new Date(year,m+1,0).getDate();let list=sortStudents(students,$('#attSort').value);const q=$('#attSearch').value.trim().toLowerCase();if(q)list=list.filter(s=>[s.name,s.number,s.father].some(v=>String(v||'').toLowerCase().includes(q)));getMonthRecords(month).then(records=>{const map=new Map(records.map(r=>[attendanceKey(r.studentId,month,r.day),r.status]));let h='<thead><tr><th>#</th><th class="namecol">Student name</th><th class="fathercol">Father name</th>';for(let d=1;d<=days;d++)h+=`<th>${d}</th>`;h+='<th>P</th><th>A</th><th>L</th><th>E</th><th>%</th><th>Notes</th></tr></thead><tbody>';for(const s of list){let counts={P:0,A:0,L:0,E:0};let cells='';for(let d=1;d<=days;d++){const st=map.get(attendanceKey(s.id,month,d))||'';if(st)counts[st]++;cells+=`<td><button class="att-cell ${st}" data-student="${s.id}" data-day="${d}" data-status="${st}" title="${statusName(st)}">${statusSymbol(st)}</button></td>`}const marked=Object.values(counts).reduce((a,b)=>a+b,0),pct=marked?Math.round((counts.P+counts.L)/marked*100):0;h+=`<tr><td>${escapeHTML(s.number)}</td><td class="namecol">${escapeHTML(s.name)}</td><td>${escapeHTML(s.father||'')}</td>${cells}<td>${counts.P}</td><td>${counts.A}</td><td>${counts.L}</td><td>${counts.E}</td><td>${marked?pct+'%':'—'}</td><td>${escapeHTML(s.notes||'')}</td></tr>`}h+='</tbody>';$('#attendanceTable').innerHTML=h;$('#attCount').textContent=`${list.length} students · ${monthName(m)} ${year} · ${days} days`;}).catch(e=>toast('Could not load attendance: '+e.message))}
+function statusSymbol(s){return ({P:'✓',A:'✗',L:'L',E:'E','':'·'})[s]??'·'}
+function statusName(s){return ({P:'Present',A:'Absent',L:'Late',E:'Excused','':'Not marked'})[s]??'Not marked'}
+async function cycleAttendance(btn){const sid=btn.dataset.student,day=Number(btn.dataset.day),month=keyMonth(),old=btn.dataset.status;const next=old===''?'P':old==='P'?'A':old==='A'?'':'';const key=attendanceKey(sid,month,day);if(next)await put('attendance',{key,studentId:sid,month,day,status:next});else await del('attendance',key);btn.dataset.status=next;btn.className='att-cell '+next;btn.textContent=statusSymbol(next);btn.title=statusName(next);renderAttendance()}
+function renderDashboard(){if(!db)return;const month=keyMonth(),today=nowDate(),todayMonth=`${today.getFullYear()}-${pad(today.getMonth()+1)}`,todayDay=today.getDate();$('#todayLabel').textContent=today.toLocaleDateString();$('#dashMonth').textContent=monthName(Number($('#monthSelect').value));$('#dashYear').textContent=$('#yearInput').value;$('#dashClock').textContent=formatTime(timer.remaining);$('#dashTimerState').textContent=timer.running?'Running':timer.paused?'Paused':'Ready';getMonthRecords(todayMonth).then(rs=>{const todays=rs.filter(r=>r.day===todayDay);const c={P:0,A:0,L:0,E:0};todays.forEach(r=>c[r.status]++);const marked=Object.values(c).reduce((a,b)=>a+b,0);const pct=marked?Math.round((c.P+c.L)/marked*100):0;const data=[['Total students',students.length,'Registered'],['Present today',c.P,'Present'],['Absent today',c.A,'Absent'],['Late today',c.L,'Late'],['Excused today',c.E,'Excused'],['Attendance rate',pct+'%','Present + late']];$('#stats').innerHTML=data.map(x=>`<div class="card stat"><div class="k">${x[0]}</div><div class="v">${x[1]}</div><div class="hint">${x[2]}</div></div>`).join('')})}
+function renderStudents(){if(!db)return;let list=sortStudents(students,$('#studentSort').value);const q=$('#studentSearch').value.trim().toLowerCase();if(q)list=list.filter(s=>[s.name,s.number,s.father].some(v=>String(v||'').toLowerCase().includes(q)));$('#studentCount').textContent=`${list.length} / ${students.length}`;$('#studentRows').innerHTML=list.map(s=>{const url=s.photo?imgURL(s.photo):'';return `<tr><td>${escapeHTML(s.number)}</td><td>${url?`<img class="student-photo" src="${url}" alt="">`:'—'}</td><td>${escapeHTML(s.name)}</td><td>${escapeHTML(s.father||'')}</td><td>${escapeHTML(s.className||'')}</td><td>${escapeHTML(s.section||'')}</td><td><button class="secondary small" data-edit="${s.id}">Edit</button> <button class="danger small" data-delete="${s.id}">Delete</button></td></tr>`}).join('')||'<tr><td colspan="7" class="empty">No students found. Add the first student.</td></tr>';fillReportStudents()}
+function fillReportStudents(){const sel=$('#reportStudent'),v=sel.value;sel.innerHTML='<option value="">All students</option>'+sortStudents(students,'name').map(s=>`<option value="${s.id}">${escapeHTML(s.name)} (${escapeHTML(s.number)})</option>`).join('');sel.value=v}
+function openStudent(s){$('#studentForm').reset();$('#editId').value=s?.id||'';$('#modalTitle').textContent=s?'Edit student':'Add student';$('#sNumber').value=s?.number||'';$('#sName').value=s?.name||'';$('#sFather').value=s?.father||'';$('#sClass').value=s?.className||settings.className||'';$('#sSection').value=s?.section||settings.sectionName||'';$('#sYear').value=s?.year||settings.academicYear||'';$('#sDate').value=s?.registrationDate||new Date().toISOString().slice(0,10);$('#sNotes').value=s?.notes||'';$('#studentModal').classList.add('open')}
+async function saveStudent(e){e.preventDefault();const id=$('#editId').value||makeId(),number=$('#sNumber').value.trim(),name=$('#sName').value.trim();if(!number||!name)return toast('Student number and name are required.');if(students.some(s=>s.number.toLowerCase()===number.toLowerCase()&&s.id!==id))return toast('This student number already exists.');const old=students.find(s=>s.id===id);let photo=old?.photo||null;try{const f=$('#sPhoto').files[0];if(f)photo=await fileBlob(f)}catch(err){return toast(err.message)}const student={id,number,name,father:$('#sFather').value.trim(),className:$('#sClass').value.trim(),section:$('#sSection').value.trim(),year:$('#sYear').value.trim(),registrationDate:$('#sDate').value,notes:$('#sNotes').value.trim(),photo};await put('students',student);students=await getAll('students');$('#studentModal').classList.remove('open');renderStudents();renderAttendance();renderDashboard();toast(old?'Student updated':'Student saved')}
+async function deleteStudent(id){const s=students.find(x=>x.id===id);if(!s||!confirm(`Delete ${s.name}? Attendance records for this student will also be deleted.`))return;await del('students',id);const all=await getAll('attendance');for(const r of all)if(r.studentId===id)await del('attendance',r.key);students=await getAll('students');renderStudents();renderAttendance();renderDashboard();toast('Student deleted')}
+function formatTime(sec){sec=Math.max(0,Math.floor(sec));return `${pad(Math.floor(sec/60))}:${pad(sec%60)}`}
+function timerTick(){if(timer.running){timer.remaining=Math.max(0,Math.ceil((timer.endsAt-Date.now())/1000));if(timer.remaining<=0){timer.running=false;timer.paused=false;timer.elapsedBefore=timer.duration;ringBell();toast('Lesson Time Is Over');if('Notification'in window&&Notification.permission==='granted')new Notification('Lesson Time Is Over')} }const elapsed=timer.duration-timer.remaining;$('#mainClock').textContent=formatTime(timer.remaining);$('#dashClock').textContent=formatTime(timer.remaining);$('#elapsedLabel').textContent='Elapsed: '+formatTime(elapsed);$('#timerPercent').textContent=Math.round(elapsed/timer.duration*100)+'%';$('#timerRing').style.setProperty('--progress',Math.round(elapsed/timer.duration*100)+'%');$('#timerStatus').textContent=timer.running?'Lesson running':timer.paused?'Lesson paused':timer.remaining===0?'Lesson finished':'Ready to start';$('#dashTimerState').textContent=timer.running?'Running':timer.paused?'Paused':timer.remaining===0?'Finished':'Ready'}
+function startTimer(){const mins=Math.max(1,Math.min(600,Number($('#durationInput').value)||45));timer.duration=mins*60;timer.remaining=timer.duration;timer.running=true;timer.paused=false;timer.endsAt=Date.now()+timer.remaining*1000;stopBell();if('Notification'in window&&Notification.permission==='default')Notification.requestPermission().catch(()=>{});timerTick()}
+function pauseTimer(){if(!timer.running)return;timer.remaining=Math.max(0,Math.ceil((timer.endsAt-Date.now())/1000));timer.running=false;timer.paused=true;timerTick()}
+function resumeTimer(){if(!timer.paused||timer.remaining<=0)return;timer.running=true;timer.paused=false;timer.endsAt=Date.now()+timer.remaining*1000;timerTick()}
+function resetTimer(){timer.running=false;timer.paused=false;timer.duration=Math.max(1,Number($('#durationInput').value)||45)*60;timer.remaining=timer.duration;stopBell();timerTick()}
+function ringBell(){stopBell();try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;bellCtx=new AC();let n=0;const play=()=>{if(!bellCtx)return;const o=bellCtx.createOscillator(),g=bellCtx.createGain();o.type='sine';o.frequency.value=n%2?880:660;g.gain.setValueAtTime(.0001,bellCtx.currentTime);g.gain.exponentialRampToValueAtTime(.23,bellCtx.currentTime+.03);g.gain.exponentialRampToValueAtTime(.0001,bellCtx.currentTime+.42);o.connect(g);g.connect(bellCtx.destination);o.start();o.stop(bellCtx.currentTime+.44);n++};play();bellInterval=setInterval(play,650)}catch(e){toast('Audio could not start. Check browser sound permission.')}}
+function stopBell(){if(bellInterval)clearInterval(bellInterval);bellInterval=null;if(bellCtx){bellCtx.close().catch(()=>{});bellCtx=null}}
+function csvEscape(v){return '"'+String(v??'').replace(/"/g,'""')+'"'}
+function download(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+async function exportCSV(annual=false,studentsOnly=false){let rows=[];if(studentsOnly){rows=[['Number','Name',"Father's name",'Class','Section','Academic year','Registration date','Notes'],...sortStudents(students,'number').map(s=>[s.number,s.name,s.father,s.className,s.section,s.year,s.registrationDate,s.notes])]}else if(annual){const y=$('#reportYear').value,all=(await getAll('attendance')).filter(r=>r.month.startsWith(y+'-'));rows=[['Student number','Student name','Month','Day','Status'],...all.map(r=>{const s=students.find(x=>x.id===r.studentId);return[s?.number,s?.name,r.month,r.day,statusName(r.status)]})]}else{const month=keyMonth(),rs=await getMonthRecords(month),days=new Date(Number($('#yearInput').value),Number($('#monthSelect').value)+1,0).getDate();rows=[['Number','Student',"Father's name",...Array.from({length:days},(_,i)=>i+1),'Present','Absent','Late','Excused'],...sortStudents(students,'number').map(s=>{const mine=rs.filter(r=>r.studentId===s.id),map=new Map(mine.map(r=>[r.day,r.status])),c={P:0,A:0,L:0,E:0};const ds=Array.from({length:days},(_,i)=>{const st=map.get(i+1)||'';if(st)c[st]++;return statusSymbol(st)});return[s.number,s.name,s.father,...ds,c.P,c.A,c.L,c.E]})]}download(annual?'annual-attendance.csv':studentsOnly?'students.csv':`attendance-${keyMonth()}.csv`,'\ufeff'+rows.map(r=>r.map(csvEscape).join(',')).join('\r\n'),'text/csv;charset=utf-8')}
+async function backup(){const data={app:'HAKIM SMART ATTENDANCE PRO',version:1,exportedAt:new Date().toISOString(),students:await getAll('students'),attendance:await getAll('attendance'),settings:await getOne('settings','main')};download('hakim-attendance-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(data),'application/json')}
+async function restore(file){if(!file)return;try{const data=JSON.parse(await file.text());if(data.app!=='HAKIM SMART ATTENDANCE PRO'||!Array.isArray(data.students)||!Array.isArray(data.attendance))throw Error('Invalid backup file.');if(!confirm('Restore replaces all current students, attendance and settings. Continue?'))return;await clearStore('students');await clearStore('attendance');for(const s of data.students)await put('students',s);for(const r of data.attendance)await put('attendance',r);if(data.settings)await put('settings',data.settings);students=await getAll('students');settings=(await getOne('settings','main'))||{};loadSettings();renderAll();toast('Backup restored successfully')}catch(e){toast('Restore failed: '+e.message)}}
+function renderReports(){if(!db)return;const y=String($('#reportYear').value||new Date().getFullYear()),sid=$('#reportStudent').value;getAll('attendance').then(all=>{all=all.filter(r=>r.month.startsWith(y+'-')&&(!sid||r.studentId===sid));const by=new Map();for(const r of all){if(!by.has(r.studentId))by.set(r.studentId,{P:0,A:0,L:0,E:0});by.get(r.studentId)[r.status]++}let h='';for(const [id,c] of by){const s=students.find(x=>x.id===id);if(!s)continue;const n=c.P+c.A+c.L+c.E,pct=n?Math.round((c.P+c.L)/n*100):0;h+=`<div class="reportline"><div><b>${escapeHTML(s.name)}</b><div class="muted">${escapeHTML(s.number)}</div></div><div class="pillrow"><span>✓ ${c.P}</span><span>✗ ${c.A}</span><span>L ${c.L}</span><span>E ${c.E}</span><b>${pct}%</b></div></div>`}$('#reportContent').innerHTML=h||'<div class="empty">No attendance records for this selection.</div>'})}
+async function saveSettings(){const s={id:'main',schoolName:$('#schoolName').value.trim(),province:$('#province').value.trim(),district:$('#district').value.trim(),academicYear:$('#academicYear').value.trim(),teacherName:$('#teacherName').value.trim(),subject:$('#subject').value.trim(),className:$('#className').value.trim(),sectionName:$('#sectionName').value.trim(),schoolLogo:settings.schoolLogo||null,teacherPhoto:settings.teacherPhoto||null};try{const lf=$('#schoolLogo').files[0],tf=$('#teacherPhoto').files[0];if(lf)s.schoolLogo=await fileBlob(lf);if(tf)s.teacherPhoto=await fileBlob(tf);await put('settings',s);settings=s;$('#settingsSaved').textContent='Saved';$('#schoolSub').textContent=s.schoolName||'Student Attendance Management System';toast('Settings saved')}catch(e){toast(e.message)}}
+function loadSettings(){const s=settings||{};for(const [id,key] of Object.entries({schoolName:'schoolName',province:'province',district:'district',academicYear:'academicYear',teacherName:'teacherName',subject:'subject',className:'className',sectionName:'sectionName'}))$('#'+id).value=s[key]||'';$('#schoolSub').textContent=s.schoolName||'Student Attendance Management System'}
+function renderAll(){renderStudents();renderAttendance();renderDashboard();renderReports()}
+function initEvents(){
+$$('.nav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));$$('[data-goto]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.goto)));
+$('#langBtn').onclick=()=>{lang=lang==='en'?'fa':'en';setLanguage()};$('#themeBtn').onclick=()=>{theme=theme==='light'?'dark':'light';document.documentElement.dataset.theme=theme;localStorage.setItem('hakim-theme',theme)};
+$('#rotateBtn').onclick=()=>{rotated=!rotated;$('#app').classList.toggle('rotated',rotated)};$('#fullBtn').onclick=()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()};
+$('#monthSelect').onchange=()=>{renderAttendance();renderDashboard()};$('#yearInput').onchange=()=>{renderAttendance();renderDashboard()};$('#attSearch').oninput=renderAttendance;$('#attSort').onchange=renderAttendance;
+$('#attendanceTable').addEventListener('click',e=>{const b=e.target.closest('.att-cell');if(b)cycleAttendance(b).catch(err=>toast(err.message))});
+$('#attendanceTable').addEventListener('contextmenu',async e=>{const b=e.target.closest('.att-cell');if(!b)return;e.preventDefault();const choice=prompt('Enter status: P = Present, A = Absent, L = Late, E = Excused, blank = Clear','L');if(choice===null)return;const st=choice.trim().toUpperCase();if(!['P','A','L','E',''].includes(st))return toast('Use P, A, L, E or leave blank.');const month=keyMonth(),sid=b.dataset.student,day=Number(b.dataset.day),key=attendanceKey(sid,month,day);if(st)await put('attendance',{key,studentId:sid,month,day,status:st});else await del('attendance',key);renderAttendance()});
+$('#addStudentBtn').onclick=()=>openStudent();$('#closeModal').onclick=$('#cancelStudent').onclick=()=>$('#studentModal').classList.remove('open');$('#studentForm').onsubmit=saveStudent;
+$('#studentRows').addEventListener('click',e=>{const edit=e.target.closest('[data-edit]'),remove=e.target.closest('[data-delete]');if(edit)openStudent(students.find(s=>s.id===edit.dataset.edit));if(remove)deleteStudent(remove.dataset.delete)});
+$('#studentSearch').oninput=renderStudents;$('#studentSort').onchange=renderStudents;
+$('#startTimer').onclick=startTimer;$('#pauseTimer').onclick=pauseTimer;$('#resumeTimer').onclick=resumeTimer;$('#resetTimer').onclick=resetTimer;$('#stopBell').onclick=stopBell;
+$('#durationInput').onchange=()=>{if(!timer.running&&!timer.paused)resetTimer()};$('#printBtn').onclick=()=>window.print();$('#csvBtn').onclick=()=>exportCSV();$('#reportCsv').onclick=()=>exportCSV(true);$('#exportStudents').onclick=()=>exportCSV(false,true);$('#backupBtn').onclick=backup;$('#restoreFile').onchange=e=>restore(e.target.files[0]);$('#saveSettings').onclick=saveSettings;
+$('#reportYear').onchange=renderReports;$('#reportStudent').onchange=renderReports;
+$('#checkUpdateBtn').onclick=()=>checkForUpdates(true);$('#applyUpdateBtn').onclick=applyAvailableUpdate;
+}
+async function init(){try{db=await openDB();students=await getAll('students');settings=(await getOne('settings','main'))||{};theme=localStorage.getItem('hakim-theme')||'light';document.documentElement.dataset.theme=theme;fillMonths();$('#yearInput').value=nowDate().getFullYear();$('#reportYear').value=nowDate().getFullYear();$('#startTimeInput').value=pad(nowDate().getHours())+':'+pad(nowDate().getMinutes());loadSettings();initEvents();renderAll();$('#appVersionLabel').textContent=APP_VERSION;timerTick();setInterval(timerTick,500);checkForUpdates(false);if(!('indexedDB'in window))throw Error('IndexedDB is not supported by this browser.')}catch(e){document.body.innerHTML='<div style="padding:25px;font-family:Arial"><h2>Application could not start</h2><p>'+escapeHTML(e.message)+'</p><p>Please open this file in a modern browser with IndexedDB enabled.</p></div>'}}
+init();
+})();
+</script>
+</body>
+</html>
